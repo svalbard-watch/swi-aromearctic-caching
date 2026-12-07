@@ -1,0 +1,76 @@
+"""main(): one velocity file and seven COGs per forecast hour, from the downloaded file."""
+
+import os
+
+import numpy as np
+import pytest
+import rasterio
+from loguru import logger
+
+import main
+
+
+@pytest.fixture
+def run(tmp_path, monkeypatch, processed):
+    """Run main() in tmp_path, on the processed fixture instead of THREDDS, for 2 hours."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(main, "HOURS_TO_PROCESS", 2)
+    calls = []
+
+    def download(**kwargs):
+        calls.append(kwargs)
+        return processed
+
+    monkeypatch.setattr(main, "download_latest_near_surface_field_data", download)
+
+    handlers = []
+    real_add = logger.add
+    monkeypatch.setattr(
+        main.logger, "add", lambda *a, **k: handlers.append(real_add(*a, **k))
+    )
+    yield calls
+    for handler in handlers:
+        logger.remove(handler)
+
+
+def test_main_writes_every_product_for_every_hour(run, tmp_path):
+    main.main()
+
+    assert run == [{"time_steps": 2}]
+    velocity = sorted(os.listdir(tmp_path / main.PATH_VELOCITY))
+    assert velocity == [
+        f"leaflet_velocity_eastward_wind_10m_northward_wind_10m_2026-12-07T0{h}0000Z.json.gz"
+        for h in (0, 1)
+    ]
+    cogs = sorted(os.listdir(tmp_path / main.PATH_COG))
+    assert len(cogs) == 2 * len(main.COG_VARIABLES) == 14
+    assert {c.rsplit("_", 1)[0] for c in cogs} == {
+        f"cog_{v['variable']}" for v in main.COG_VARIABLES
+    }
+
+    def values(name):
+        with rasterio.open(tmp_path / main.PATH_COG / name) as src:
+            return src.read(1, masked=True).compressed()
+
+    assert np.allclose(
+        values("cog_air_temperature_2m_2026-12-07T010000Z.tif"), -3.15, atol=1e-3
+    )
+    assert np.allclose(
+        values("cog_surface_air_pressure_2026-12-07T010000Z.tif"), 1000.0
+    )
+    assert np.allclose(values("cog_relative_humidity_2m_2026-12-07T010000Z.tif"), 0.8)
+    assert "Processing completed successfully" in (tmp_path / "app.log").read_text()
+
+
+def test_main_logs_and_reraises_a_failed_download(run, tmp_path, monkeypatch):
+    def offline(**kwargs):
+        raise ConnectionError("thredds.met.no unreachable")
+
+    monkeypatch.setattr(main, "download_latest_near_surface_field_data", offline)
+    with pytest.raises(ConnectionError):
+        main.main()
+    assert (
+        "An error occurred: thredds.met.no unreachable"
+        in (tmp_path / "app.log").read_text()
+    )
+    assert os.listdir(tmp_path / main.PATH_COG) == []
