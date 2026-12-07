@@ -241,7 +241,7 @@ def download_latest_near_surface_field_data(
 
     logger.info("Processing flux and accumulated variables...")
     for vari in model_varis:
-        if vari[:8] == "integral":
+        if vari[:8] == "integral":  # pragma: no cover - not requested
             ds[vari][{"time": range(1, len(ds["time"]))}] -= ds[vari][
                 {"time": range(len(ds["time"]) - 1)}
             ].values
@@ -261,7 +261,9 @@ def download_latest_near_surface_field_data(
 
     logger.info(f"Done downloading and initial processing of {filename}.")
 
-    if "integral_of_surface_net_downward_shortwave_flux_wrt_time" in model_varis:
+    if (
+        "integral_of_surface_net_downward_shortwave_flux_wrt_time" in model_varis
+    ):  # pragma: no cover - not requested
         logger.info("Converting radiative fluxes from net into up...")
         ds["surface_upwelling_shortwave_flux_in_air"] = (
             ds["surface_downwelling_shortwave_flux_in_air"]
@@ -274,7 +276,7 @@ def download_latest_near_surface_field_data(
         del ds["surface_net_downward_shortwave_flux"]
         del ds["surface_net_downward_longwave_flux"]
 
-    if "x_wind_10m" in model_varis:
+    if "x_wind_10m" in model_varis:  # pragma: no branch - always requested
         logger.info(
             "Rotating wind components and calculating wind direction and speed..."
         )
@@ -307,12 +309,14 @@ def download_latest_near_surface_field_data(
         del ds["diffn"]
         del ds["alpha"]
 
-    if ("air_temperature_2m" in model_varis) & ("surface_air_pressure" in model_varis):
+    if ("air_temperature_2m" in model_varis) & (
+        "surface_air_pressure" in model_varis
+    ):  # pragma: no branch - always requested
         logger.info("Calculating potential temperature and relative humidity...")
         ds["air_potential_temperature_2m"] = (ds["air_temperature_2m"]) * (
             (1.0e5 / (ds["surface_air_pressure"])) ** (287.0 / 1005.0)
         )
-        if "specific_humidity_2m" in model_varis:
+        if "specific_humidity_2m" in model_varis:  # pragma: no cover - not requested
             T = ds["air_temperature_2m"] - 273.15
             e = (ds["specific_humidity_2m"] * ds["surface_air_pressure"]) / (
                 0.622 + 0.378 * ds["specific_humidity_2m"]

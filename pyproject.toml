@@ -18,5 +18,21 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pytest>=8.3.2",
+    "pytest-cov>=6.0.0",
     "ruff>=0.14.10",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--cov=main --cov=src --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+# CI fails below this line+branch coverage.
+fail_under = 95
+show_missing = true
+exclude_also = ['if __name__ == .__main__.:']

@@ -21,3 +21,9 @@ jobs:
         with:
           context: .
           push: false
+          load: true
+          tags: swi-aromearctic-caching:ci
+
+      # Smoke: the image starts Python and imports the job with its GDAL-backed libraries.
+      - name: Smoke test the image
+        run: docker run --rm --entrypoint python swi-aromearctic-caching:ci -c "import main, rasterio, rioxarray; print('import ok')"
