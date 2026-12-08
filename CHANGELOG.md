@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.2.0...0.2.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump the weekly-deps group with 2 updates ([#37](https://github.com/svalbard-watch/swi-aromearctic-caching/issues/37)) ([bf9619d](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/bf9619d06ca9487f147788ab4ce2596150383d83))
+
 ## [0.2.0](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.1.0...0.2.0) (2026-11-21)
 
 
