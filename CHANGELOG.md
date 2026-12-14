@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.2.1...0.2.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **docker:** rebuild the image for OS security fixes ([ae2b993](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/ae2b993ec2cdda6b6196b4c1ea3db7ce56b7ec90))
+* **docker:** rebuild the image for OS security fixes ([5efe4d2](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/5efe4d2edc8a34bac7664325a52dd83eabfae6c1))
+
 ## [0.2.1](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.2.0...0.2.1) (2026-12-08)
 
 
