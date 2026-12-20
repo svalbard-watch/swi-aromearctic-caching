@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.2.2...0.2.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **docker:** base image swi-cron-base 1.0.3-py3.13 (shadow 4.17.5, CVE-2026-150246) ([72529dc](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/72529dcabeb83af69c69737dcb52e821ef7d8a20))
+* **docker:** base image swi-cron-base 1.0.3-py3.13 (shadow 4.17.5, CVE-2026-150246) ([df6ee57](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/df6ee5740c0fe8820acb41bbfe8a59519c9eb575))
+
 ## [0.2.2](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.2.1...0.2.2) (2026-12-14)
 
 
