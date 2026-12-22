@@ -13,6 +13,7 @@ import os
 from loguru import logger
 
 from src.aa.downloader import download_latest_near_surface_field_data
+from src.monitoring import ping_monitoring
 from src.xarray2json import xarray2json
 
 PATH_VELOCITY = "./data/forecast/aa/velocity"
@@ -65,6 +66,9 @@ def main():
                 )
 
         logger.success("Processing completed successfully")
+        # Only here, after every product was written: a failed run sends no heartbeat, so the
+        # monitoring service raises the alert while the old forecast stays online.
+        ping_monitoring()
 
     except Exception as e:
         logger.exception(f"An error occurred: {e}")
