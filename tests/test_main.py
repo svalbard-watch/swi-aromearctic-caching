@@ -74,3 +74,25 @@ def test_main_logs_and_reraises_a_failed_download(run, tmp_path, monkeypatch):
         in (tmp_path / "app.log").read_text()
     )
     assert os.listdir(tmp_path / main.PATH_COG) == []
+
+
+@pytest.fixture
+def pings(monkeypatch):
+    sent = []
+    monkeypatch.setattr(main, "ping_monitoring", lambda: sent.append(True))
+    return sent
+
+
+def test_a_successful_run_sends_one_heartbeat(run, pings):
+    main.main()
+    assert pings == [True]
+
+
+def test_a_failed_run_sends_no_heartbeat(run, pings, monkeypatch):
+    def offline(**kwargs):
+        raise ConnectionError("thredds.met.no unreachable")
+
+    monkeypatch.setattr(main, "download_latest_near_surface_field_data", offline)
+    with pytest.raises(ConnectionError):
+        main.main()
+    assert pings == []
