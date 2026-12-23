@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.2.3...0.3.0) (2026-12-22)
+
+
+### Features
+
+* ping a monitoring endpoint after each successful run ([aae8a0a](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/aae8a0a212128dc0ddb7ebbbfb8e1357cdd55933))
+* ping a monitoring endpoint after each successful run ([c96d4ed](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/c96d4ed3515637ef056db7c6847d8fdc28f12453)), refs [#47](https://github.com/svalbard-watch/swi-aromearctic-caching/issues/47)
+
+
+### Bug Fixes
+
+* **deps:** bump googleapis/release-please-action ([#45](https://github.com/svalbard-watch/swi-aromearctic-caching/issues/45)) ([07f455a](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/07f455a9f7156ce115c30b6177dd55175d373f2d))
+
 ## [0.2.3](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.2.2...0.2.3) (2026-12-20)
 
 
