@@ -33,11 +33,12 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 # they are neither exposed nor flagged by image scanners. The base image has none of them.
 RUN python -m pip uninstall -y pip setuptools wheel 2>/dev/null || true
 
-# The job writes next to its code (app.log, ./temp) and into the forecast volume. Create the
-# mount point owned by the job user: an empty named volume inherits the ownership of the
-# directory it is mounted on, so a fresh volume is writable without any runtime chown.
-RUN mkdir -p /swi/data/forecast \
-    && chown -R swi:swi /swi/data
+# The job downloads into ./temp and writes into the forecast volume. Create both mount points
+# owned by the job user: an empty named volume inherits the ownership of the directory it is
+# mounted on, so a fresh volume is writable without any runtime chown. With volumes on both and
+# a tmpfs on /tmp, the container runs with a read-only root filesystem.
+RUN mkdir -p /swi/data/forecast /swi/temp \
+    && chown -R swi:swi /swi/data /swi/temp
 
 # Copy application code (stays owned by root: the job can create files here, not edit code)
 COPY . .
