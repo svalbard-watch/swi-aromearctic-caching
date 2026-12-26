@@ -34,8 +34,6 @@ COG_VARIABLES = [
 
 
 def main():
-    # Configure loguru to write logs to a file and console
-    logger.add("app.log", rotation="10 MB", level="INFO")
     logger.info("Starting the main process")
 
     try:
