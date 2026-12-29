@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.3.0...0.4.0) (2026-12-29)
+
+
+### Features
+
+* run with a read-only root filesystem ([186dd3b](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/186dd3b62fb8d5e2c77ef61e877e46c084f97b31))
+* run with a read-only root filesystem ([d00971b](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/d00971b1bfebcea87b8957e50e30165a252536c4))
+
+
+### Bug Fixes
+
+* **deps:** bump the weekly-deps group with 2 updates ([#50](https://github.com/svalbard-watch/swi-aromearctic-caching/issues/50)) ([28ae154](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/28ae1547b0151e0c7a29b9acb0058d2fc906156b))
+* **docker:** rebuild the image for OS security fixes ([5ee6010](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/5ee60108d7a0e8492a1cba60935d82781a21e873))
+* **docker:** rebuild the image for OS security fixes ([e1ba91f](https://github.com/svalbard-watch/swi-aromearctic-caching/commit/e1ba91fb8ee1e8d61bbed27d29c58ef5bb1f5902))
+
 ## [0.3.0](https://github.com/svalbard-watch/swi-aromearctic-caching/compare/0.2.3...0.3.0) (2026-12-22)
 
 
